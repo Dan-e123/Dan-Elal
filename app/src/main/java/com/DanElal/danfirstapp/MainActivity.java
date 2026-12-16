@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -19,6 +20,9 @@ public class MainActivity extends AppCompatActivity {
     Button btnPlus, btnMinus, btnCheck, btnNewGame, btnPlus10, btnMinus10;
     TextView tvNumber, tvMessage, tvCounter;
     ImageView victory;
+
+    EditText EdMin,EdMax;
+
     // Game variables
     int counter, randomNumber;
 
@@ -41,11 +45,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void newGame() {
-       victory.setVisibility(View.INVISIBLE);
+        String min = EdMax.getText().toString();
+        int minN = Integer.parseInt(min);
+        String max = EdMax.getText().toString();
+        int maxN = Integer.parseInt(max);
+
+
+        victory.setVisibility(View.INVISIBLE);
         tvMessage.setTextColor(Color.BLUE);
         counter = 0;
-        randomNumber = (int)(Math.random()*100)+1; //1-100
-        tvNumber.setText(50+"");
+        randomNumber = (int)(Math.random()*maxN)+minN; //1-100
+        tvNumber.setText(50 +"");
 
         tvCounter.setText("מספר ניסיונות: " + counter);
         tvMessage.setText("האם תצליח לנחש?");
@@ -72,6 +82,10 @@ public class MainActivity extends AppCompatActivity {
         tvCounter = findViewById(R.id.tvCounter);
 
         victory = findViewById(R.id.victoryCup);
+
+        EdMin=findViewById(R.id.EdMin);
+        EdMax=findViewById(R.id.EdMax);
+
     }
 
     private void initListeners() {
