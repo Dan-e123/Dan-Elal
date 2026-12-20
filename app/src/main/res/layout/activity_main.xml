@@ -13,24 +13,24 @@
 
     <TextView
         android:id="@+id/tvTitle"
-        android:layout_width="100dp"
+        android:layout_width="200dp"
         android:layout_height="100dp"
         android:text="נחש את המספר"
         android:textColor="#172554"
-        android:textSize="32sp"
+        android:textSize="25sp"
         android:textStyle="bold" />
 
     <EditText
         android:id="@+id/EdMin"
-        android:layout_height="50dp"
-        android:layout_width="50dp"
+        android:layout_height="60dp"
+        android:layout_width="80dp"
         android:hint="min"
         />
 
     <EditText
         android:id="@+id/EdMax"
-        android:layout_height="50dp"
-        android:layout_width="50dp"
+        android:layout_height="60dp"
+        android:layout_width="80dp"
         android:hint="max"
 
         />

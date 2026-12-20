@@ -40,13 +40,15 @@ public class MainActivity extends AppCompatActivity {
 
         initViews();
         initListeners();
-        newGame();
+        btnPlus.setEnabled(false);
+        btnMinus.setEnabled(false);
+        btnCheck.setEnabled(false);
+        btnPlus10.setEnabled(false);
+        btnMinus10.setEnabled(false);
+//        newGame();
     }
 
     private void newGame() {
-        EdMin.setEnabled(false);
-        EdMax.setEnabled(false);
-
         minN = 1;
         maxN = 100;
 
@@ -205,6 +207,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 newGame();
+                EdMin.setEnabled(false);
+                EdMax.setEnabled(false);
             }
         });
     }
