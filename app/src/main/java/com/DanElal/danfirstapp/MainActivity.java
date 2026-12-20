@@ -1,4 +1,5 @@
 package com.DanElal.danfirstapp;
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -20,11 +21,11 @@ public class MainActivity extends AppCompatActivity {
     Button btnPlus, btnMinus, btnCheck, btnNewGame, btnPlus10, btnMinus10;
     TextView tvNumber, tvMessage, tvCounter;
     ImageView victory;
+    EditText EdMin, EdMax;
 
-    EditText EdMin,EdMax;
-
-    // Game variables
     int counter, randomNumber;
+    int minN = 1;
+    int maxN = 100;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,29 +39,35 @@ public class MainActivity extends AppCompatActivity {
         });
 
         initViews();
-
         initListeners();
-
         newGame();
     }
 
     private void newGame() {
-        String min = EdMax.getText().toString();
-        int minN = Integer.parseInt(min);
-        String max = EdMax.getText().toString();
-        int maxN = Integer.parseInt(max);
+        EdMin.setEnabled(false);
+        EdMax.setEnabled(false);
 
+        minN = 1;
+        maxN = 100;
+
+        String min = EdMin.getText().toString();
+        if (!min.isEmpty()) {
+            minN = Integer.parseInt(min);
+        }
+        String max = EdMax.getText().toString();
+        if (!max.isEmpty()) {
+            maxN = Integer.parseInt(max);
+        }
 
         victory.setVisibility(View.INVISIBLE);
         tvMessage.setTextColor(Color.BLUE);
         counter = 0;
-        randomNumber = (int)(Math.random()*maxN)+minN; //1-100
-        tvNumber.setText(50 +"");
-
+        randomNumber = (int)(Math.random() * (maxN - minN + 1)) + minN;
+        tvNumber.setText((minN + maxN) / 2 + "");
         tvCounter.setText("מספר ניסיונות: " + counter);
         tvMessage.setText("האם תצליח לנחש?");
 
-        Log.d(TAG,randomNumber+"");
+        Log.d(TAG, randomNumber + "");
 
         btnPlus.setEnabled(true);
         btnMinus.setEnabled(true);
@@ -83,9 +90,8 @@ public class MainActivity extends AppCompatActivity {
 
         victory = findViewById(R.id.victoryCup);
 
-        EdMin=findViewById(R.id.EdMin);
-        EdMax=findViewById(R.id.EdMax);
-
+        EdMin = findViewById(R.id.EdMin);
+        EdMax = findViewById(R.id.EdMax);
     }
 
     private void initListeners() {
@@ -94,23 +100,20 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View view) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                // לא לעלות מעל 100
-                if (currentIntNumber < 100) {
+                if (currentIntNumber < maxN) {
                     currentIntNumber++;
                     tvNumber.setText(String.format("%d", currentIntNumber));
                 }
             }
         });
 
-
         btnPlus10.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                // לא לעלות מעל 100
-                if (currentIntNumber <= 90) {
-                    currentIntNumber+=10;
+                if (currentIntNumber <= maxN - 10) {
+                    currentIntNumber += 10;
                     tvNumber.setText(String.format("%d", currentIntNumber));
                 }
             }
@@ -121,8 +124,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View view) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                // לא לרדת מתחת ל 1
-                if (currentIntNumber > 1) {
+                if (currentIntNumber > minN) {
                     currentIntNumber--;
                     tvNumber.setText(String.format("%d", currentIntNumber));
                 }
@@ -134,9 +136,8 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View view) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                // לא לרדת מתחת ל 1
-                if (currentIntNumber >10) {
-                    currentIntNumber-=10;
+                if (currentIntNumber >= minN + 10) {
+                    currentIntNumber -= 10;
                     tvNumber.setText(String.format("%d", currentIntNumber));
                 }
             }
@@ -145,62 +146,57 @@ public class MainActivity extends AppCompatActivity {
         btnCheck.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 counter++;
                 tvCounter.setText("מספר ניסיונות: " + counter);
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                int distance = Math.abs(currentIntNumber - randomNumber);//חישוב ההפרש בין המספר שהוגרל לניחוש
+                int distance = Math.abs(currentIntNumber - randomNumber);
 
                 if (currentIntNumber < randomNumber) {
                     if (distance <= 5) {
                         tvMessage.setText("המספר קטן מדי! 🔥 רותח");
-                    }
-                    else if (distance <= 10) {
+                    } else if (distance <= 10) {
                         tvMessage.setText("המספר קטן מדי! ☀️ חם");
-                    }
-                    else if (distance <= 20) {
+                    } else if (distance <= 20) {
                         tvMessage.setText("המספר קטן מדי! 💧 קר");
-                    }
-                    else {
+                    } else {
                         tvMessage.setText("המספר קטן מדי! ❄️ קפוא");
                     }
                     tvMessage.setTextColor(Color.RED);
-                }
-                else if (currentIntNumber > randomNumber) {
+                } else if (currentIntNumber > randomNumber) {
                     if (distance <= 5) {
                         tvMessage.setText("המספר גדול מדי! 🔥 רותח");
-                    }
-                    else if (distance <= 10) {
+                    } else if (distance <= 10) {
                         tvMessage.setText("המספר גדול מדי! ☀️ חם");
-                    }
-                    else if (distance <= 20) {
+                    } else if (distance <= 20) {
                         tvMessage.setText("המספר גדול מדי! 💧 קר");
-                    }
-                    else {
+                    } else {
                         tvMessage.setText("המספר גדול מדי! ❄️ קפוא");
                     }
                     tvMessage.setTextColor(Color.RED);
-                }
-                else {
+                } else {
                     tvMessage.setText("כל הכבוד! הצלחת!");
-
                     btnPlus.setEnabled(false);
                     btnMinus.setEnabled(false);
                     btnCheck.setEnabled(false);
                     btnPlus10.setEnabled(false);
                     btnMinus10.setEnabled(false);
+                    EdMin.setEnabled(true);
+                    EdMax.setEnabled(true);
                     tvMessage.setTextColor(Color.GREEN);
                     victory.setVisibility(View.VISIBLE);
                 }
 
                 if (counter == 10 && currentIntNumber != randomNumber) {
                     tvMessage.setText("הפסדת! המספר היה: " + randomNumber);
-
                     btnPlus.setEnabled(false);
                     btnMinus.setEnabled(false);
                     btnCheck.setEnabled(false);
                     btnPlus10.setEnabled(false);
                     btnMinus10.setEnabled(false);
+                    EdMin.setEnabled(true);
+                    EdMax.setEnabled(true);
                 }
             }
         });
@@ -211,6 +207,5 @@ public class MainActivity extends AppCompatActivity {
                 newGame();
             }
         });
-
     }
 }
